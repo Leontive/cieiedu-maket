@@ -1,0 +1,11 @@
+.env*
+.dev.vars*
+.wrangler/
+*.log
+*.zip
+*.bak
+_chat.txt
+server.js
+start.cmd
+Thumbs.db
+desktop.ini
