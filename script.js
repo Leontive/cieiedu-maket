@@ -19,6 +19,69 @@
   if (logos) logos.innerHTML = partners.map(([n, name, url]) =>
     `<a href="${url}"><img src="img/p${n}.jpg" alt="${name}" loading="lazy"></a>`).join('');
 
+  for (const rail of document.querySelectorAll('.rail')) {
+    const bar = document.createElement('div');
+    bar.className = 'pages';
+    rail.after(bar);
+    const total = rail.children.length;
+    let step = 1, count = 0, now = 0;
+    const max = () => rail.scrollWidth - rail.clientWidth;
+    const mark = () => {
+      now = rail.scrollLeft >= max() - 2 ? count - 1 : Math.min(count - 1, Math.round(rail.scrollLeft / step));
+      [...bar.children].forEach((b, i) => b.setAttribute('aria-current', i === now));
+    };
+    const go = i => {
+      const smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+      rail.scrollTo({ left: Math.min(i * step, max()), behavior: smooth ? 'smooth' : 'instant' });
+    };
+    const build = () => {
+      const css = getComputedStyle(rail), per = +css.getPropertyValue('--n'), page = now;
+      step = per * (rail.children[0].getBoundingClientRect().width + parseFloat(css.columnGap));
+      const pages = Math.ceil(total / per);
+      if (pages !== count) {
+        count = pages;
+        bar.innerHTML = Array.from({ length: count }, (_, i) => `<button type="button" aria-label="Страница ${i + 1} из ${count}"></button>`).join('');
+        bar.hidden = count < 2;
+        rail.classList.toggle('many', count > 1);
+        rail.scrollTo({ left: Math.min(Math.min(page, count - 1) * step, max()), behavior: 'instant' });
+      }
+      mark();
+    };
+    bar.addEventListener('click', e => { const i = [...bar.children].indexOf(e.target); if (i >= 0) go(i); });
+    bar.addEventListener('keydown', e => {
+      const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key], i = [...bar.children].indexOf(e.target) + d;
+      if (!d || !bar.children[i]) return;
+      e.preventDefault();
+      bar.children[i].focus();
+      go(i);
+    });
+    rail.addEventListener('scroll', mark, { passive: true });
+    let x0 = null, from = 0, start = 0, moved = false;
+    rail.addEventListener('dragstart', e => e.preventDefault());
+    rail.addEventListener('pointerdown', e => {
+      if (e.pointerType !== 'mouse' || e.button || count < 2) return;
+      x0 = e.clientX; from = rail.scrollLeft; start = now; moved = false;
+    });
+    addEventListener('pointermove', e => {
+      if (x0 === null) return;
+      if (Math.abs(e.clientX - x0) > 6) { moved = true; rail.classList.add('drag'); }
+      if (moved) rail.scrollLeft = from + x0 - e.clientX;
+    });
+    const drop = e => {
+      if (x0 === null) return;
+      const d = x0 - e.clientX;
+      x0 = null;
+      if (!moved) return;
+      const left = rail.scrollLeft;
+      const to = Math.abs(d) > 50 ? (Math.abs(d) < step / 2 ? start + Math.sign(d) : now) : start;
+      setTimeout(() => { rail.classList.remove('drag'); rail.scrollTo({ left, behavior: 'instant' }); go(Math.max(0, Math.min(count - 1, to))); moved = false; });
+    };
+    addEventListener('pointerup', drop);
+    addEventListener('pointercancel', drop);
+    rail.addEventListener('click', e => { if (moved) e.preventDefault(); }, true);
+    new ResizeObserver(build).observe(rail);
+  }
+
   const tabs = document.getElementById('tabs');
   if (tabs) tabs.addEventListener('click', e => {
     const b = e.target.closest('button');
