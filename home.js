@@ -10,8 +10,4 @@
       input.disabled = !i;
     });
   }
-  const top = document.querySelector('.top');
-  const paint = () => top.classList.toggle('solid', scrollY > 60);
-  addEventListener('scroll', paint, { passive: true });
-  paint();
 }

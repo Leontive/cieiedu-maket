@@ -103,7 +103,7 @@
   menu.addEventListener('touchmove', e => {
     if (e.touches.length === 1 && (e.target === menu || menu.scrollHeight <= menu.clientHeight)) e.preventDefault();
   }, { passive: false });
-  matchMedia('(min-width:940.02px)').addEventListener('change', e => { if (e.matches && menu.open) menu.close(); });
+  matchMedia('(min-width:1080.02px)').addEventListener('change', e => { if (e.matches && menu.open) menu.close(); });
   addEventListener('pageshow', e => { if (e.persisted && menu.open) menu.close(); });
 
   if (document.getElementById('slider')) {
@@ -146,4 +146,11 @@
       d.querySelector('.ok').textContent = 'Это макет: форма заполнена верно, но данные никуда не отправлены.';
     });
   }
+}
+
+{
+  const top = document.querySelector('.top');
+  const paint = () => top.classList.toggle('solid', scrollY > 60);
+  addEventListener('scroll', paint, { passive: true });
+  paint();
 }
