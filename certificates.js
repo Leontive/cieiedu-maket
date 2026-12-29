@@ -104,7 +104,7 @@
   const get = id => document.getElementById(id), params = new URLSearchParams(location.search);
   const page = no => `certificate.html?n=${encodeURIComponent(no)}`;
   const byNo = no => certs.find(c => c[3].toLowerCase() === no.replace(/\s+/g, '').toLowerCase());
-  const empty = text => el('span', { className: 'nopic' }, el('img', { src: 'img/logo.svg', alt: '' }), el('span', { textContent: text }));
+  const empty = text => el('span', { className: 'nopic' }, el('img', { src: 'img/logo-mark.png', alt: '' }), el('span', { textContent: text }));
 
   if (get('certs')) {
     const old = byNo(decodeURIComponent(location.hash.slice(1)));
