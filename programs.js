@@ -36,13 +36,6 @@
   const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
   const list = document.getElementById('all'), dirs = document.getElementById('dirs'), year = document.getElementById('year'), count = document.getElementById('count');
   const years = [...new Set(programs.map(p => p[3]))];
-  const menu = document.getElementById('years'), label = year.querySelector('span');
-  const options = ['', ...years].map((y, i) => {
-    const o = el('li', { id: `year-${i}`, textContent: y || 'Все годы' });
-    o.setAttribute('role', 'option');
-    return o;
-  });
-  menu.append(...options);
 
   const card = ([place, topic, dates, y, , pic, pdf]) => {
     const body = el('div', {}, el('h3', { textContent: place }), el('p', { textContent: topic }), el('time', { textContent: `${dates} ${y}` }));
@@ -50,7 +43,7 @@
     return el('article', { className: 'card' }, el('img', { src: `img/${pic}.jpg`, alt: '', loading: 'lazy' }), body);
   };
   const word = n => n % 10 === 1 && n % 100 !== 11 ? 'программа' : n % 10 > 1 && n % 10 < 5 && (n % 100 < 12 || n % 100 > 14) ? 'программы' : 'программ';
-  let dir = 'all', picked = 0, active = 0, typed = '', timer;
+  let dir = 'all', picked = 0;
   const draw = () => {
     const found = programs.filter(p => (dir === 'all' || p[4].split(' ').includes(dir)) && (!picked || p[3] === years[picked - 1]));
     count.textContent = found.length ? `${found.length} ${word(found.length)}` : 'Таких программ пока нет. Выберите другой год или направление.';
@@ -64,50 +57,10 @@
     for (const x of dirs.children) x.setAttribute('aria-pressed', x === b);
     draw();
   });
-  const point = i => {
-    active = Math.max(0, Math.min(options.length - 1, i));
-    options.forEach((o, n) => o.classList.toggle('on', n === active));
-    year.setAttribute('aria-activedescendant', options[active].id);
-  };
-  const toggle = open => {
-    menu.hidden = !open;
-    year.setAttribute('aria-expanded', open);
-    if (!open) return year.removeAttribute('aria-activedescendant');
-    const box = year.getBoundingClientRect(), need = menu.offsetHeight + 16;
-    menu.classList.toggle('up', innerHeight - box.bottom < need && box.top > need);
-    typed = '';
-    point(picked);
-  };
-  const pick = i => {
-    picked = i;
-    label.textContent = i ? years[i - 1] : 'Все годы';
-    options.forEach((o, n) => o.setAttribute('aria-selected', n === i));
-  };
-  const choose = i => { pick(i); toggle(false); draw(); };
-  year.addEventListener('click', () => toggle(menu.hidden));
-  year.addEventListener('blur', () => toggle(false));
-  year.addEventListener('keydown', e => {
-    const steps = { ArrowDown: active + 1, ArrowUp: active - 1, Home: 0, End: options.length - 1 };
-    if (e.key in steps) {
-      e.preventDefault();
-      if (menu.hidden) toggle(true); else point(steps[e.key]);
-    } else if (!menu.hidden && (e.key === 'Enter' || e.key === ' ')) {
-      e.preventDefault();
-      choose(active);
-    } else if (e.key === 'Escape') toggle(false);
-    else if (/^\d$/.test(e.key)) {
-      if (menu.hidden) toggle(true);
-      clearTimeout(timer);
-      typed += e.key;
-      timer = setTimeout(() => { typed = ''; }, 1000);
-      const i = years.findIndex(y => String(y).startsWith(typed));
-      if (i >= 0) point(i + 1);
-    }
-  });
-  menu.addEventListener('pointerdown', e => e.preventDefault());
-  menu.addEventListener('mousedown', e => e.preventDefault());
-  menu.addEventListener('pointermove', e => { const i = options.indexOf(e.target); if (i >= 0 && i !== active) point(i); });
-  menu.addEventListener('click', e => { const i = options.indexOf(e.target); if (i >= 0) choose(i); });
-  pick(0);
+  const pick = makeDrop(year, document.getElementById('years'), ['Все годы', ...years.map(String)], i => { picked = i; draw(); });
+  const asked = new URLSearchParams(location.search);
+  picked = years.indexOf(+asked.get('year')) + 1;
+  pick(picked);
+  [...dirs.children].find(b => b.dataset.f === asked.get('dir'))?.click();
   draw();
 }

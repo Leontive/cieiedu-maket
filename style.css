@@ -41,16 +41,6 @@ input:focus-visible{outline:3px solid var(--sun);outline-offset:0;box-shadow:non
 .burger svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
 
 .row{display:flex;flex-wrap:wrap;gap:12px}
-.hero{position:relative;display:grid;background:var(--sky);color:#fff}
-.hero>h1{position:absolute;z-index:2;top:34px;left:var(--gut);width:calc(45vw - var(--gut) - 32px);font-size:17px;line-height:1.35;letter-spacing:0;font-weight:500}
-.slide{grid-area:1/1;display:grid;grid-template-columns:minmax(0,45fr) minmax(0,55fr);min-height:min(680px,calc(100vh - 116px));opacity:0;visibility:hidden;transition:opacity .6s,visibility .6s}
-.slide.on{opacity:1;visibility:visible}
-.hero-text{align-self:center;padding:96px clamp(24px,3.5vw,56px) 128px var(--gut)}
-.hero h2{font-size:clamp(34px,3.9vw,56px);line-height:1.05;letter-spacing:-.025em;text-wrap:balance}
-.hero .sub{margin:16px 0 14px;font-size:clamp(19px,1.6vw,23px);line-height:1.3;font-weight:600;color:var(--sun)}
-.hero-text ul{margin:0;padding-left:1.1em}.hero-text li{margin-bottom:5px}
-.hero-pic{width:100%;height:100%;object-fit:cover;object-position:52% 50%;min-height:0;contain:size}
-.hero-nav{position:absolute;z-index:2;left:var(--gut);bottom:40px;width:calc(45vw - var(--gut) - 24px);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
 .ctl,#dots{display:flex;align-items:center}
 .ctl>button{width:44px;height:44px;padding:10px;border:0;border-radius:50%;background:none;color:#fff;cursor:pointer}.ctl>button:hover{background:#ffffff26}
 .ctl svg{display:block;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
@@ -216,11 +206,6 @@ html:has(dialog[open]){overflow:hidden;scrollbar-gutter:stable}
 @media(max-width:1080px){.feats{gap:16px}.feats p{font-size:16px}.links{gap:14px;font-size:15px}:lang(kk) .links{gap:11px;font-size:14px}.cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:940px){
  .links{display:none}.burger{display:grid}
- .hero>h1{position:static;order:-1;width:auto;padding:26px var(--gut) 0;font-size:16px}
- .hero{grid-template-rows:auto 1fr auto}.slide{grid-area:2/1;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;min-height:0}
- .hero-pic{order:-1;height:auto;aspect-ratio:16/10;contain:none;margin-top:20px}
- .hero-text{align-self:start;padding:28px var(--gut) 12px}
- .hero-nav{position:static;width:auto;padding:8px var(--gut) 30px}
  .facts div{flex-direction:column;align-items:flex-start;gap:8px}.foot{grid-template-columns:minmax(0,1fr) auto auto;gap:32px}
  .feats{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}.feats p{font-size:inherit}.org{grid-template-columns:minmax(0,1fr)}.org>img{max-height:440px;object-position:50% 25%}
  .cards,.gains{grid-template-columns:repeat(2,minmax(0,1fr))}.geo{grid-template-columns:minmax(0,1fr)}
@@ -231,7 +216,7 @@ html:has(dialog[open]){overflow:hidden;scrollbar-gutter:stable}
 }
 @media(max-width:620px){
  .bar{gap:10px;font-size:14px;white-space:nowrap}.bar .lang button{min-width:34px;padding:0 5px}.lang{margin-right:-5px}
- :lang(kk) .hero h2{font-size:clamp(26px,8vw,34px)}.full{display:none}.short{display:inline}
+ .full{display:none}.short{display:inline}
  .float a{width:46px;height:46px}
  .feats{grid-template-columns:minmax(0,1fr);gap:18px}.feats div{display:flex;gap:18px;align-items:center}.feats img{flex:none}.feats p{margin:0}
  .facts{grid-template-columns:minmax(0,1fr);gap:16px}.facts div{flex-direction:row;align-items:center;gap:18px}.facts b{width:3.1em}.facts span{max-width:none}
@@ -247,5 +232,5 @@ html:has(dialog[open]){overflow:hidden;scrollbar-gutter:stable}
 @media(max-width:1380px) and (min-width:941px){:lang(kk) .logo-text{display:none}}
 @media(max-width:980px) and (min-width:941px){:lang(kk) .links{gap:11px;font-size:13px}}
 @media(max-width:400px){.top{gap:10px}.top-side{gap:8px}.top .btn{padding:0 13px;font-size:14px}.logo img{width:90px;height:auto}.bar{gap:6px;font-size:13px}}
-@media(max-width:352px){.top .btn,.bar>button{display:none}.hero h2{font-size:30px}.qr{gap:14px}.qr .btn{padding:0 12px;font-size:14px}}
+@media(max-width:352px){.top .btn,.bar>button{display:none}.qr{gap:14px}.qr .btn{padding:0 12px;font-size:14px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,::backdrop{transition:none!important;animation:none!important}}
