@@ -2,7 +2,7 @@
 .home .btn,.home .tabs button{border-radius:10px}
 .home h2{font-size:clamp(30px,3.3vw,46px)}
 .home .bar{position:relative;z-index:5;background:none}
-.home .top:not(.solid){background:none}
+.home .top:not(.solid){background:none}.home .top:not(.solid)::after{content:none}
 
 .hero{position:relative;display:grid;grid-template-rows:1fr auto;min-height:clamp(620px,calc(100svh - 40px),1080px);margin-top:-116px;background:var(--deep);color:#fff}
 .slide{grid-area:1/1;display:grid;align-items:end;opacity:0;visibility:hidden;transition:opacity .7s,visibility .7s}
